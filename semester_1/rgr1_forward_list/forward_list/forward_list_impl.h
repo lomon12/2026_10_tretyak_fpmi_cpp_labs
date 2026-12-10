@@ -16,6 +16,7 @@ private:
     };
 
     class ForwardListIterator {
+    friend class ForwardList;
     public:
         using iterator_category = std::forward_iterator_tag;
         using difference_type = std::ptrdiff_t;
@@ -40,7 +41,7 @@ private:
         }
 
         bool operator==(const ForwardListIterator& other) const {
-            // your code goes here
+            return position_ == other.position_;
         }
 
         bool operator!=(const ForwardListIterator& other) const {
@@ -148,5 +149,6 @@ public:
                      ConstIterator /*last*/);
 
 private:
-    // your code goes here
+    Node* head_ = nullptr;
+    size_t size_ = 0;
 };
