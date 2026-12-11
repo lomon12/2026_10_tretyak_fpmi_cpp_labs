@@ -5,27 +5,27 @@
 
 Vector::Vector() = default;
 
-Vector::Vector(size_t size):
-data_(size > 0 ? new int[size](): nullptr),
- size_(size), capacity_(size){}
-
- Vector::Vector(std::initializer_list<int> list):
- data_(list.size() > 0 ? new int[list.size()]: nullptr),
- size_(list.size()),
- capacity_(list.size())
- {
-    std::copy(list.begin(), list.end(), data_);
- }
-
- Vector::Vector(const Vector& other):
-data_(other.capacity_ > 0? new int[other.capacity_]: nullptr), 
-size_(other.size_),
-capacity_(other.capacity_){
-    if(size_ > 0){
-        std::copy(other.data_, other.data_ + size_, data_);
+Vector::Vector(size_t size) : data_(nullptr), size_(size), capacity_(size) {
+    if (size_ > 0) {
+        data_ = new int[size_](); 
     }
 }
-
+Vector::Vector(std::initializer_list<int> list) 
+    : data_(nullptr), size_(list.size()), capacity_(list.size()) {
+    if (size_ > 0) {
+        data_ = new int[size_];
+        std::copy(list.begin(), list.end(), data_); 
+    }
+}
+Vector::Vector(const Vector& other) 
+    : data_(nullptr), size_(other.size_), capacity_(other.capacity_) {
+    if (capacity_ > 0) {
+        data_ = new int[capacity_]; 
+        if (size_ > 0) {
+            std::copy(other.data_, other.data_ + size_, data_); 
+        }
+    }
+}
 
 Vector& Vector::operator=(const Vector& other){
     if(this != &other){
