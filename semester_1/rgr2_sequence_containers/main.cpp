@@ -1,162 +1,43 @@
 #include "MusicManager.h"
-#include <limits>
-
-Track create_track(MusicManager& manager) {
-    Track track;
-
-    std::cout << "Enter track ID: ";
-    while (!(std::cin >> track.id) || !manager.is_id_unique(track.id)) {
-        std::cin.clear();
-        std::cin.ignore(1000, '\n');
-        std::cout << "duplicate ID.Enter another ID: ";
-    }
-
-    std::cout << "Enter duration (seconds): ";
-    while (!(std::cin >> track.duration) || track.duration < 1) {
-        std::cin.clear();
-        std::cin.ignore(1000, '\n');
-        std::cout << "Enter positive seconds";
-    }
-
-    std::cin.ignore(1000, '\n');
-
-    std::cout << "Enter track title: ";
-    std::getline(std::cin, track.title);
-
-    int singers_count;
-    std::cout << "Enter number of singers: ";
-    while (!(std::cin >> singers_count) || singers_count < 1) {
-        std::cin.clear();
-        std::cin.ignore(1000, '\n');
-        std::cout << "enter at least one singer: ";
-    }
-
-    std::cin.ignore(1000, '\n');
-
-    for (int i = 0; i < singers_count; i++) {
-        std::string singer;
-        std::cout << "Enter singer " << i + 1 << ": ";
-        std::getline(std::cin, singer);
-        track.singers.push_back(singer);
-    }
-
-    return track;
-}
+#include <iostream>
 
 int main() {
-    MusicManager manager(5, 1);
-    int choice = -1;
+    MusicManager manager(3, 2);
 
-    do {
-        std::cout << "\n1. Add track to playlist\n";
-        std::cout << "2. Show playlist\n";
-        std::cout << "3. Play track\n";
-        std::cout << "4. Next track\n";
-        std::cout << "5. Previous track\n";
-        std::cout << "6. Swap tracks\n";
-        std::cout << "7. Add track to queue front\n";
-        std::cout << "8. Add track to queue back\n";
-        std::cout << "9. Play next from queue\n";
-        std::cout << "10. Show queue\n";
-        std::cout << "11. Show history\n";
-        std::cout << "12. Remove track from history\n";
-        std::cout << "13. Save history\n";
-        std::cout << "0. Exit\n";
-
-        std::cout << "\nYour choice: ";
-
-        if (!(std::cin >> choice)) {
-            std::cin.clear();
-            std::cin.ignore(1000, '\n');
-            std::cout << "input number from 1 to 13\n";
-            choice = -1;
-            continue;
-        }
-
-        switch (choice) {
-            case 1: {
-                Track track = create_track(manager);
-                manager.add_track(track);
-                break;
-            }
-            case 2: {
-                manager.print_tracklist();
-                break;
-            }
-            case 3: {
-                int number;
-                std::cout << "Enter track number: ";
-                std::cin >> number;
-                manager.play_track(number);
-                break;
-            }
-            case 4: {
-                int count;
-                std::cout << "How many tracks forward? ";
-                std::cin >> count;
-                manager.next_track(count);
-                break;
-            }
-            case 5: {
-                int count;
-                std::cout << "How many tracks backward? ";
-                std::cin >> count;
-                manager.previous_track(count);
-                break;
-            }
-            case 6: {
-                int first, second;
-                std::cout << "Enter first track number: ";
-                std::cin >> first;
-                std::cout << "Enter second track number: ";
-                std::cin >> second;
-                manager.swap_tracks(first, second);
-                break;
-            }
-            case 7: {
-                Track track = create_track(manager);
-                manager.add_to_q_front(track);
-                break;
-            }
-            case 8: {
-                Track track = create_track(manager);
-                manager.add_to_q_back(track);
-                break;
-            }
-            case 9: {
-                manager.play_next();
-                break;
-            }
-            case 10: {
-                manager.print_q();
-                break;
-            }
-            case 11: {
-                manager.print_history();
-                break;
-            }
-            case 12: {
-                int id;
-                std::cout << "Enter track ID: ";
-                std::cin >> id;
-                manager.remove_from_history(id);
-                break;
-            }
-            case 13: {
-                manager.save_history();
-                break;
-            }
-            case 0: {
-                manager.save_history();
-                break;
-            }
-            default: {
-                std::cout << "Unknown command!\n";
-                break;
-            }
-        }
-
-    } while (choice != 0);
+    Track t1 = {201, 180, "T3", {"vov"}};
+    Track t2 = {202, 210, "T2", {"gov", "bob"}};
+    Track t3 = {203, 195, "T1", {"vov"}};
+    Track t4 = {204, 240, "qf", {"dod"}};
+    Track t5 = {205, 160, "al", {"fof"}};
+    Track duplicate = {201, 150, "dp", {"xox"}};
+    manager.add_track(t1);
+    manager.add_track(t2);
+    manager.add_track(t3);
+    manager.add_track(duplicate);
+    manager.print_tracklist();
+    manager.play_track(1);
+    manager.next_track(2);
+    manager.next_track(5);
+    manager.previous_track(1);
+    manager.previous_track(5);
+    manager.play_track(99);
+    manager.print_tracklist();
+    manager.swap_tracks(2, 3);
+    manager.swap_tracks(1, 10);
+    manager.print_tracklist();
+    manager.play_next();
+    manager.add_to_q_back(t5);
+    manager.add_to_q_front(t4);
+    manager.add_to_q_front(duplicate);
+    manager.print_q();
+    manager.play_next();
+    manager.play_next();
+    manager.print_q();
+    manager.print_history();
+    manager.remove_from_history(104);
+    manager.remove_from_history(999);
+    manager.print_history();
+    manager.save_history();
 
     return 0;
 }
